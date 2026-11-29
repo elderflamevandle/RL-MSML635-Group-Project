@@ -1,0 +1,57 @@
+name: ci
+
+# Proves the committed environment is portable: a runner that has never seen
+# this project rebuilds it from uv.lock alone, on both Linux and Windows.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  # One run per branch; a new push cancels the previous run.
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  env-and-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Dev happens on Windows, training on Linux. Both must build from the
+        # same lock, so both are tested.
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          # Cache the uv download cache across runs, keyed on the lockfile.
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      # No setup-python step on purpose: uv reads .python-version and fetches
+      # CPython 3.12 itself. That is the "loads from anywhere" guarantee - the
+      # runner needs no preinstalled Python at all.
+      - name: Build environment from uv.lock
+        run: uv sync --frozen --extra dev
+
+      # TODO(human): verification steps go here.
+      #
+      # The environment exists at this point. What should CI actually assert
+      # before it calls the build green? Add the step(s) you want, e.g.:
+      #
+      #   - name: <name>
+      #     run: uv run --frozen <command>
+      #
+      # Candidates (pick what earns its 30 minutes):
+      #   uv lock --check                 lock is in sync with pyproject.toml
+      #   uv run --frozen pytest -q -m "not slow"
+      #   uv run --frozen pytest -q       includes the dense-retriever download
+      #   uv run --frozen ruff check .
+      #   uv run --frozen mypy src
+      #   uv run --frozen python -c "import torch; print(torch.__version__)"

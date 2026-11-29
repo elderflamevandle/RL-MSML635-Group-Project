@@ -1,0 +1,85 @@
+# R0 + DAPO as actually run on Colab. Record of settings, not an input file.
+#
+# configs/r0_dapo.yaml targets the server path (verl + vLLM). This file documents the
+# equivalent settings for the single-GPU Colab path, which runs on TRL's GRPOTrainer with
+# the DAPO additions in src/training/dapo.py. The notebook
+# notebooks/RL_RAG_Colab_R0_DAPO.ipynb passes these as CLI flags; nothing reads this YAML.
+_meta:
+  reward: r0
+  optimizer: dapo
+  model: qwen3-0.6b
+  seed: 0
+  runner: colab-trl           # not verl; no vLLM, no FlashAttention
+  notebook: notebooks/RL_RAG_Colab_R0_DAPO.ipynb
+
+trainer:
+  total_training_steps: 75    # against 400 on the server
+  save_freq: 1
+  save_total_limit: 2
+  eval_freq: 5                # balanced validation probe, 32 examples
+  logger: [console]           # per-step JSONL in training_metrics.jsonl
+
+data:
+  train_files: <experiment>/data/train.jsonl    # 2000 requested, built by prepare_colab.py
+  val_files: <experiment>/data/val.jsonl        # 500 requested
+  retriever: dense            # top-5, deterministic distractor swap, seed 0
+  prompt_key: prompt
+  prompt_protocol: chat_non_thinking_v1
+  max_prompt_length: 2048     # longer prompts are dropped with IDs recorded, never truncated
+  max_response_length: 512
+  train_batch_size: 8         # unique questions per optimizer update
+
+actor_rollout_ref:
+  model:
+    path: Qwen/Qwen3-0.6B
+    enable_lora: true
+    lora_rank: 16
+    lora_alpha: 32
+    lora_dropout: 0.0
+    target_modules: [q_proj, v_proj]
+  rollout:
+    name: transformers        # HF generate with KV cache, not vLLM
+    n: 4                      # G responses per question
+    temperature: 0.9
+    top_p: 1.0
+    top_k: 0
+  actor:
+    optim:
+      lr: 1.0e-5
+    per_device_train_batch_size: 1
+    gradient_accumulation_steps: 32   # 8 questions x 4 responses
+    gradient_checkpointing: true
+
+algorithm:
+  name: dapo
+  # Clip-Higher: asymmetric bounds, as in configs/r0_dapo.yaml.
+  clip_ratio_low: 0.2
+  clip_ratio_high: 0.28
+  # Token-level policy-gradient loss: TRL loss_type 'bnpo' sums per-token loss over the
+  # batch and divides by the token count, rather than averaging within each sequence first.
+  loss_type: bnpo
+  # DAPO removes the KL penalty. The GRPO baseline uses 0.001.
+  kl_coef: 0.0
+  advantage_normalization: true   # (r - group mean) / (group std + 1e-4), as in GRPO
+  # Dynamic sampling: a group whose rewards have zero within-group standard deviation gives
+  # every member a zero advantage and no gradient. Such a group is discarded and another
+  # prompt is drawn, up to max_resample_attempts times. The criterion generalizes the
+  # paper's accuracy-0-or-1 rule, which assumes binary rewards; R0 is continuous.
+  dynamic_sampling: true
+  max_resample_attempts: 4
+  max_zero_std_fraction: 0.0
+  # Overlong filtering: completions with no EOS contribute no gradient. Inert on this task,
+  # which logged clipped_ratio 0.0 with 22-35 token completions against a 512 budget.
+  overlong_filtering: true
+  # Soft overlong punishment is DISABLED. It adds a length term to the reward, which would
+  # make this a reward change as well as an optimizer change and break the R0 comparison.
+  overlong_buffer_tokens: 0
+  overlong_penalty: 1.0
+
+reward_fn:
+  path: src.rewards.r0_grace:r0_grace    # unchanged from the GRPO baseline
+
+# Known differences from the GRACE reference implementation, carried over from the GRPO
+# Colab path: TRL/Transformers instead of verl/vLLM, the chat template applied with
+# thinking disabled, generation and training serialized, and a much smaller training
+# budget (75 x 32 = 2,400 training responses against 102,400).

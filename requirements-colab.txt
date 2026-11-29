@@ -1,0 +1,8 @@
+# Keep Colab's preinstalled CUDA torch. Install before importing HF libraries.
+transformers==4.53.3
+datasets==4.4.1
+sentence-transformers==4.1.0
+accelerate==1.8.1
+peft==0.16.0
+trl==0.19.1
+matplotlib>=3.8,<4

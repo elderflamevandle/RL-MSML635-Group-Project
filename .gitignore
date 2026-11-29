@@ -1,0 +1,59 @@
+# Datasets and run outputs are regenerated, large, or both. Never commit them.
+data/raw/
+data/cache/
+results/
+docs/figures/*.png
+docs/results-table.md
+docs/results-table.csv
+
+# Colab bundles produced by scripts/package_colab.py
+rl-rag-colab*.zip
+*.zip
+
+# Model artifacts
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+adapter/
+checkpoint-*/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Notebooks: keep sources, drop checkpoint copies. Clear outputs before committing
+# (large notebook outputs bloat history and leak run-specific paths).
+.ipynb_checkpoints/
+
+# uv: .python-version and uv.lock are deliberately COMMITTED (they are what makes
+# `uv sync` reproduce the same environment anywhere). Only the materialized env
+# is ignored, via .venv/ above.
+
+# Secrets. GROQ_API_KEY belongs in the environment, never in the repo.
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,67 @@
+[project]
+name = "rl-rag"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    # HF stack upper bounds locked together: HF 1.0 / datasets 5.x / sentence-transformers 5+ /
+    # transformers 5.x all require torch>=2.6 (torch.accelerator API). We're on torch 2.5.x
+    # (CUDA 12.1 wheel), so pin to the last pre-rebrand majors that work with huggingface-hub 0.x.
+    "datasets>=2.20,<5",
+    "transformers>=4.44,<5",
+    "sentence-transformers>=3.0,<5",
+    "rank-bm25>=0.2.2",
+    "rouge-score>=0.1.2",
+    "bert-score>=0.3.13",
+    "torch>=2.3",
+    "numpy",
+    "pydantic>=2",
+    "pyyaml",
+    "requests",
+    "tenacity",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov", "ruff", "mypy"]
+# Heavy; GPU server only. vLLM ships no Windows/macOS wheels, so it is marked
+# linux-only: that keeps `uv lock` universal and makes `uv sync --extra train`
+# a harmless no-op on a laptop instead of a hard resolution error.
+train = ["vllm; sys_platform == 'linux'", "accelerate", "peft", "wandb"]
+
+# --- uv ---------------------------------------------------------------------
+# uv.lock (committed) is the single source of truth for the environment: it
+# records exact versions + hashes for every dependency on every platform, so
+# `uv sync` rebuilds a byte-identical env on a Windows laptop, a macOS laptop or
+# a Linux GPU box. Regenerate it with `uv lock` after editing dependencies.
+[tool.uv]
+# `src` is a real installable package (see [tool.setuptools.packages.find]), so
+# uv installs the project itself into .venv on sync. That makes `import src.*`
+# work from any cwd, not just the repo root.
+package = true
+
+# Platforms the lock must cover. Dev happens on Windows/macOS, training on
+# Linux+CUDA; one lock serves all three. Narrowing this list would make the lock
+# smaller but unusable on the omitted platforms.
+environments = [
+    "sys_platform == 'win32'",
+    "sys_platform == 'darwin'",
+    "sys_platform == 'linux'",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# Everything imports as `src.<module>`, so `src` is the package. Without this,
+# setuptools auto-discovery installs src/'s subdirectories as top-level modules
+# called common, data, eval and training, which shadow unrelated names.
+# The test suite and the Colab notebooks use the path, not an install, so
+# `pip install -e .` is optional.
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+]

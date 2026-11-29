@@ -1,0 +1,24 @@
+# Normalize line endings in the repo to LF. Development happens on Windows while
+# training runs on Colab/Linux, so without this the shell scripts under scripts/
+# can arrive with CRLF and fail with "bad interpreter".
+* text=auto eol=lf
+
+*.sh text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.jsonl text eol=lf
+
+# Notebooks are JSON: let git diff them as text, but they are noisy by nature.
+*.ipynb text eol=lf
+
+*.png binary
+*.zip binary
+*.safetensors binary
+*.bin binary
+*.pt binary
+
+# uv.lock is machine-generated: keep it out of diffs and GitHub language stats.
+uv.lock text eol=lf linguist-generated=true -diff
