@@ -22,7 +22,10 @@ TORCH_INDEX="${TORCH_INDEX:-https://download.pytorch.org/whl/cu121}"
 
 # ---- 1. find Python 3.12 ---------------------------------------------
 PY=""
-for cand in "py -3.12" "python3.12" "/c/Users/Chaitanya/AppData/Local/Programs/Python/Python312/python.exe"; do
+# Generic candidates only - no machine-specific paths. The version check in the
+# loop body is what guarantees we end up on 3.12, so trying "python3"/"python"
+# is safe even when they point at another version.
+for cand in "py -3.12" "python3.12" "python3" "python"; do
     if $cand -c "import sys; sys.exit(0 if sys.version_info[:2] == (3,12) else 1)" >/dev/null 2>&1; then
         PY="$cand"
         break

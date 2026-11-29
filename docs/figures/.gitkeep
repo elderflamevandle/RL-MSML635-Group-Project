@@ -1,0 +1,4 @@
+# Keeps docs/figures/ in git. The PNGs written here by scripts/plot_*.py are
+# git-ignored (see .gitignore), but the directory must exist: those scripts call
+# savefig() without mkdir, so a fresh clone without this file fails with
+# FileNotFoundError.

@@ -1,9 +1,13 @@
 # RL-Assisted RAG — Reward Design
 
+[![ci](https://github.com/elderflamevandle/RL-MSML635-Group-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/elderflamevandle/RL-MSML635-Group-Project/actions/workflows/ci.yml)
+[![python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](.python-version)
+[![uv](https://img.shields.io/badge/env-uv%20locked-261230.svg)](uv.lock)
+[![license MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 MSML635 Group 5. Reward design for RL-assisted RAG, extending GRACE with cost-sensitive (R1) and hard-gated (R2) reward variants, plus optimizer comparison (GRPO vs DAPO) on HotpotQA with cross-domain stretch on QASPER.
 
-- Spec: `docs/superpowers/specs/2026-10-11-rl-rag-reward-design-plan.md`
-- Plan: `docs/superpowers/plans/2026-10-11-rl-rag-reward-design.md`
+- Spec + plan: `docs/superpowers/` — **not committed** (local planning artifacts; see `docs/README.md`)
 - **Live status:** `docs/STATUS.md` (what's done, what's left, what's possible where)
 - **Target reproduction:** GRACE paper (<https://arxiv.org/abs/2601.04525>, repo <https://github.com/YiboZhao624/Grace>) — verl pinned at commit `4aa02fe1663d8048b9c204345b2abe5197870df3`.
 
@@ -494,7 +498,7 @@ TDD convention: every new reward/metric/loader gets failing-first tests. See `sr
 
 ## Where to go next
 
-- **If you've never seen this project:** read `docs/STATUS.md`, then `HANDOFF.md` for historical context, then this README.
+- **If you've never seen this project:** read `docs/STATUS.md`, then `docs/README.md` for what each doc covers, then this README.
 - **If you're ready to execute:** `docs/team.md` → fill it. Then push to a remote, send clone URL to teammates, schedule the walking-skeleton session.
 - **If you want to extend a reward:** read `docs/rewards.md`, then `src/rewards/r0_grace.py`, mimic the (config dataclass, pure function, `(reward, parts)` return) pattern.
 - **If you want to extend the eval:** `src/eval/evaluate.py` runs the model; `src/eval/metrics.py` + `src/eval/judge.py` compute per-metric scores; `src/eval/aggregate.py` collects across runs.
