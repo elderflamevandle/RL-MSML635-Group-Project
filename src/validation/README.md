@@ -22,6 +22,70 @@ Or select an existing environment containing these packages in VS Code/Jupyter.
 No `pip install -e` of the parent repository is needed. All project imports are
 under `validation_support/`; this folder can be moved out of the repository.
 
+## Run validation on Google Colab
+
+1. Open [Validate_Models.ipynb in Colab](https://colab.research.google.com/github/elderflamevandle/RL-MSML635-Group-Project/blob/main/src/validation/Validate_Models.ipynb).
+   This link uses the version pushed to `main`. You can also upload the notebook
+   using **File → Upload notebook**. Opening a notebook does not copy its supporting files.
+2. Choose **Runtime → Change runtime type → GPU**. GPU availability and session
+   limits depend on Colab; see the [official FAQ](https://research.google.com/colaboratory/faq.html).
+3. Insert the following setup cells **above the notebook's first cell**. First,
+   clone the repository and enter the standalone validation directory:
+
+   ```python
+   !git clone https://github.com/elderflamevandle/RL-MSML635-Group-Project.git /content/RL-MSML635-Group-Project
+   %cd /content/RL-MSML635-Group-Project/src/validation
+   %pip install -r requirements.txt
+   ```
+
+   Run the clone command once per fresh runtime. If the directory already exists,
+   skip cloning and run the `%cd` and installation commands. No parent-project
+   installation, training packages, or data-preparation scripts are required.
+4. Restart the Python session after installation if prompted, then run a separate
+   setup cell to restore the working directory, check CUDA, and download the base:
+
+   ```python
+   %cd /content/RL-MSML635-Group-Project/src/validation
+   import torch
+   print("PyTorch:", torch.__version__)
+   print("CUDA available:", torch.cuda.is_available())
+   if not torch.cuda.is_available():
+       raise RuntimeError("Select a GPU runtime before running validation.")
+   print("GPU:", torch.cuda.get_device_name(0))
+   !python fetch_base.py
+   ```
+
+   The base download is approximately 1.4 GB. The six adapters and prepared
+   references come from the repository; no Drive training files are needed.
+5. Run the original notebook cells in order. Leave `INSTALL_DEPENDENCIES = False`
+   because setup is complete. In **Experiment settings**, use:
+
+   ```python
+   MODEL_KEYS = ['GRPO_R1']        # Any subset of the six adapter names
+   INCLUDE_BASELINE = True
+   DEVICE = 'cuda'
+   MAX_SAMPLES = 8                # Setup check; use None for full validation
+   DOWNLOAD_BASE_IF_MISSING = False
+   ```
+
+   To compare every adapter, set `MODEL_KEYS = list(catalog['models'])`. After a
+   successful setup check, change `MAX_SAMPLES` to `None` and rerun from
+   **Experiment settings** onward. Full validation generates responses separately
+   for baseline and each selected adapter, so selecting more models takes longer.
+6. Download the generated results before the runtime is deleted. After validation,
+   add a cell using the notebook's `run_dir` variable:
+
+   ```python
+   import shutil
+   from google.colab import files
+   archive = shutil.make_archive('/content/validation-results', 'zip', str(run_dir))
+   files.download(archive)
+   ```
+
+   The archive includes predictions, metrics, audits, settings, and comparison plots.
+   Runtime files under `/content` are temporary; saving the notebook alone does
+   not preserve those files. This procedure performs inference and evaluation only.
+
 ## Included dependencies
 
 - `models/`: actual six LoRA adapters and tokenizers, copied as regular files.

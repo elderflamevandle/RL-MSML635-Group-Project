@@ -1,5 +1,27 @@
 # RL-Assisted RAG — Reward Design
 
+## Reproduce the submitted results — start here
+
+**For grading and reproducibility, use [`src/validation/`](src/validation/README.md).**
+Open [`Validate_Models.ipynb`](src/validation/Validate_Models.ipynb) to run fresh
+validation with any of the six trained GRPO/DAPO adapters and compare against the
+vanilla Qwen3-0.6B baseline. The directory includes the adapters, prepared validation
+questions and references, evaluation code, metrics, and plotting dependencies.
+
+- **Local setup:** follow [Installation and launch](src/validation/README.md#installation-and-launch).
+- **Google Colab:** follow [Run validation on Google Colab](src/validation/README.md#run-validation-on-google-colab).
+- Start with `MAX_SAMPLES = 8` to check setup, then set `MAX_SAMPLES = None` for
+  full validation. Select models using `MODEL_KEYS`; keep `INCLUDE_BASELINE = True`
+  for comparison. Report full-validation metrics separately from smoke-test results.
+- A Git clone requires a one-time base-model download using `fetch_base.py`, as
+  described in the validation README. Predictions and comparison plots are generated live.
+
+**Training is not required for this evaluation.** The remaining sections document
+the development and training workflows; use the validation instructions above to
+evaluate the supplied models without rebuilding retrieval or retraining.
+
+---
+
 [![ci](https://github.com/elderflamevandle/RL-MSML635-Group-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/elderflamevandle/RL-MSML635-Group-Project/actions/workflows/ci.yml)
 [![python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](.python-version)
 [![uv](https://img.shields.io/badge/env-uv%20locked-261230.svg)](uv.lock)
@@ -46,6 +68,7 @@ src/
   eval/        evaluate.py CLI, metrics (EM/TNR/balanced), aggregate, Groq judge
   training/    run_naming (<reward>_<optimizer>_<model>_s<seed>_<ts>),
                dapo.py (DAPO settings + DAPOTrainer dynamic sampling)
+  validation/  Standalone evaluation notebook, six adapters, data, metrics and plots (start here)
   experiments/ (empty — Week 4+)
 configs/
   skeleton.yaml       — Week 1 walking skeleton (1 step, laptop sanity)
@@ -88,7 +111,7 @@ outputs belong in Drive or an artifact store rather than in git history.
 
 ---
 
-## Run on Google Colab (no HPC queue)
+## Training on Google Colab (no HPC queue)
 
 For the shorter implementation, open **`notebooks/RL_RAG_Colab_20_Steps.ipynb`**.
 It runs **20 optimizer updates (1/20 of 400)** with **four questions/update** and
