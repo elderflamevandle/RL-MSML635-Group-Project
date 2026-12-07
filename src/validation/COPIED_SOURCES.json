@@ -1,0 +1,47 @@
+[
+  {
+    "original": "src/common/types.py",
+    "copy": "validation_support/common/types.py",
+    "original_sha256": "819d2a479cd2814323ba21fdf74754ce3ba4756942373792715039a95165644f"
+  },
+  {
+    "original": "src/common/parse.py",
+    "copy": "validation_support/common/parse.py",
+    "original_sha256": "55befd94ab24542190e08854643d2d6b7d04d4933446aef5642a64a422b29c83"
+  },
+  {
+    "original": "src/prompts/templates.py",
+    "copy": "validation_support/prompts/templates.py",
+    "original_sha256": "3209a6718287080308d2d87b0cd63f697026423eaeb7b799306c59572a2abc51"
+  },
+  {
+    "original": "src/rewards/metrics.py",
+    "copy": "validation_support/rewards/metrics.py",
+    "original_sha256": "125ed65c83368444d2120124b04c5aafbda5656835db795202c108a189532198"
+  },
+  {
+    "original": "src/rewards/audit.py",
+    "copy": "validation_support/rewards/audit.py",
+    "original_sha256": "076c33341f687daf5a1ab1c383f3ddfefb35eced47c5833b8e47c770b92a3933"
+  },
+  {
+    "original": "src/rewards/r0_grace.py",
+    "copy": "validation_support/rewards/r0_grace.py",
+    "original_sha256": "529c25e29831ce86aa353e3e4873edc3ae29f0af8278e6ab354725ebdddbd6ed"
+  },
+  {
+    "original": "src/rewards/r1_cost_sensitive.py",
+    "copy": "validation_support/rewards/r1_cost_sensitive.py",
+    "original_sha256": "4a7f2ecf9f62e4af8b6cd0be9177357b9df182c141f06cbbb925d385ca45bcc8"
+  },
+  {
+    "original": "src/rewards/r2_hard_gated.py",
+    "copy": "validation_support/rewards/r2_hard_gated.py",
+    "original_sha256": "edf70dffcca9e605cadfb6ce31cf9fa33764f8667054e6e8efbc7742684d617a"
+  },
+  {
+    "original": "src/eval/metrics.py",
+    "copy": "validation_support/eval/metrics.py",
+    "original_sha256": "6a96bcc183c459777d398d4095e51d848dbd505406fbfa52caee4322cd0e32b3"
+  }
+]

@@ -1,0 +1,13 @@
+# The 1.4GB base is copied locally for offline use but exceeds GitHub's file limit.
+assets/base_model/model*.safetensors
+assets/base_model/pytorch_model*.bin
+assets/base_model/.cache/
+assets/hf_cache/
+outputs/
+.jupyter/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+# Override the repository-wide model-artifact exclusion for the six small adapters.
+!models/**/adapter_model.safetensors

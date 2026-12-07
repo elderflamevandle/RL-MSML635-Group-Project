@@ -1,0 +1,30 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "reward": "r2",
+  "max_prompt_length": 2048,
+  "max_new_tokens": 512,
+  "num_generations": 4,
+  "gradient_accumulation_steps": 32,
+  "learning_rate": 1e-05,
+  "beta": 0.001,
+  "temperature": 0.9,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "eval_every": 5,
+  "probe_size": 32,
+  "save_every": 1,
+  "no_signal_patience": 5,
+  "skip_preflight": false,
+  "seed": 0,
+  "device": "cuda",
+  "precision": "bfloat16",
+  "train_sha256": "033628d36c506c2acfa7c82b09ffb58025cd7b91767f52db0a945c316857f2b1",
+  "val_sha256": "ffb1ea78fca4e9df2f5a444efd47979823e4ca99d649c5cb948858c57b043a83",
+  "prompt_protocol": "chat_non_thinking_v1",
+  "train_retained": 2000,
+  "val_retained": 499,
+  "val_dropped": [
+    "5ab72a025542992aa3b8c7b8"
+  ],
+  "unique_prompts_per_update": 8
+}

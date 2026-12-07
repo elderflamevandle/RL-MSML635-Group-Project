@@ -1,0 +1,41 @@
+{
+  "n": 499,
+  "n_answerable": 274,
+  "em_answerable": 0.19343065693430658,
+  "abstention_unanswerable": 0.9644444444444444,
+  "balanced_accuracy": 0.5789375506893755,
+  "path_shares": {
+    "evidence": 0.4729458917835671,
+    "llm": 0.5250501002004008,
+    "invalid": 0.002004008016032064
+  },
+  "format_valid_rate": 0.9979959919839679,
+  "mean_rewards": {
+    "r0": 1.5613689900328827,
+    "r1": 1.4391245010549267,
+    "r2": 0.33172457002198424
+  },
+  "routing_by_class": {
+    "answerable": {
+      "evidence": 0.8321167883211679,
+      "llm": 0.16423357664233576,
+      "invalid": 0.0036496350364963502
+    },
+    "unanswerable": {
+      "evidence": 0.035555555555555556,
+      "llm": 0.9644444444444444,
+      "invalid": 0.0
+    }
+  },
+  "mean_completion_tokens": 39.212424849699396,
+  "truncated_rate": 0,
+  "elapsed_s": 1431.914946117,
+  "inference_dtype": "torch.bfloat16",
+  "split_sha256": "ffb1ea78fca4e9df2f5a444efd47979823e4ca99d649c5cb948858c57b043a83",
+  "dropped_sample_ids": [
+    "5ab72a025542992aa3b8c7b8"
+  ],
+  "prompt_protocol": "chat_non_thinking_v1",
+  "max_prompt_length": 2048,
+  "max_new_tokens": 512
+}
