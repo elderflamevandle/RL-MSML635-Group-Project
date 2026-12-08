@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+assets/base_model/model*.safetensors
+assets/base_model/pytorch_model*.bin
+assets/base_model/.cache/
+assets/hf_cache/
+!models/**/adapter_model.safetensors

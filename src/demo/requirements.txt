@@ -1,0 +1,7 @@
+# Inference only; no training, retrieval, or notebook packages needed.
+torch>=2.6
+transformers==4.53.3
+peft==0.16.0
+accelerate==1.8.1
+safetensors>=0.5
+huggingface-hub>=0.30,<1

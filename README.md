@@ -10,6 +10,8 @@ questions and references, evaluation code, metrics, and plotting dependencies.
 
 - **Local setup:** follow [Installation and launch](src/validation/README.md#installation-and-launch).
 - **Google Colab:** follow [Run validation on Google Colab](src/validation/README.md#run-validation-on-google-colab).
+- **Live HTML demo:** follow [`src/demo/README.md`](src/demo/README.md) to compare
+  baseline and trained models on featured examples or your own question and text file.
 - Start with `MAX_SAMPLES = 8` to check setup, then set `MAX_SAMPLES = None` for
   full validation. Select models using `MODEL_KEYS`; keep `INCLUDE_BASELINE = True`
   for comparison. Report full-validation metrics separately from smoke-test results.
@@ -69,6 +71,7 @@ src/
   training/    run_naming (<reward>_<optimizer>_<model>_s<seed>_<ts>),
                dapo.py (DAPO settings + DAPOTrainer dynamic sampling)
   validation/  Standalone evaluation notebook, six adapters, data, metrics and plots (start here)
+  demo/        Portable live HTML comparison demo with featured and custom questions
   experiments/ (empty — Week 4+)
 configs/
   skeleton.yaml       — Week 1 walking skeleton (1 step, laptop sanity)

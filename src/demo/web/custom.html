@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom question · RL RAG</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/shared.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+  <nav><a href="/">Featured validation examples</a><a href="/custom" aria-current="page">Custom question</a></nav>
+  <h1>Try your own question</h1>
+  <form id="demo">
+    <label for="model">Compare baseline with</label>
+    <select id="model">
+      <option value="GRPO_R1">GRPO R1 (loading catalog…)</option>
+    </select>
+    <label for="question">Question</label>
+    <textarea id="question" rows="2" required>Since what year has Carlo Rovelli worked in France?</textarea>
+    <label for="file">Upload reference (.txt)</label>
+    <input id="file" type="file" accept=".txt,text/plain">
+    <p id="file-status" class="muted"></p>
+    <label for="reference">Reference text</label>
+    <textarea id="reference" rows="8">Carlo Rovelli (born 3 May 1956) is an Italian theoretical physicist and writer who has worked in Italy, the United States and since 2000, in France.</textarea>
+    <button type="submit" id="run">Generate answer</button>
+  </form>
+  <p id="status" role="status" aria-live="polite">Loading…</p>
+  <section id="answers" class="comparison" aria-label="Model answers"></section>
+</main>
+</body>
+</html>

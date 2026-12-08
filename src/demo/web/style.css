@@ -1,0 +1,33 @@
+:root { font-family: system-ui, sans-serif; color: #20252b; background: #fff; font-size: 16px; }
+* { box-sizing: border-box; }
+main { max-width: 850px; margin: 36px auto; padding: 0 20px; }
+h1 { font-size: 1.65rem; margin-bottom: 8px; }
+p { line-height: 1.5; }
+label { display: block; font-weight: 600; margin: 20px 0 7px; }
+textarea, select { display: block; width: 100%; font: inherit; border: 1px solid #89929b; border-radius: 4px; padding: 10px; background: white; color: inherit; }
+textarea { resize: vertical; }
+select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2320252b' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 35px; }
+input { font: inherit; max-width: 100%; }
+button { font: inherit; padding: 10px 18px; background: #20252b; color: white; border: 0; border-radius: 4px; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #5c8ec6; outline-offset: 3px; }
+.muted, .metadata { color: #535d67; font-size: .9rem; }
+.answer { border-top: 1px solid #cbd0d5; padding: 12px 0 20px; }
+.answer h2 { font-size: 1.15rem; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.5; }
+summary { cursor: pointer; }
+.error { color: #a51c20; }
+nav { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+a { color: #24588b; }
+nav [aria-current] { font-weight: 700; }
+.example { border: 1px solid #cbd0d5; border-radius: 4px; padding: 20px; margin: 24px 0; }
+.example h2 { font-size: 1.2rem; margin-top: 0; }
+.question { font-weight: 600; }
+.expectation { background: #f2f5f7; padding: 10px; }
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.comparison:empty { display: none; }
+.answer { min-width: 0; }
+.answer h3 { font-size: 1rem; }
+@media (max-width: 600px) { .comparison { grid-template-columns: 1fr; } .example { padding: 14px; } }
+
+#status:empty, #file-status:empty, .muted:empty { display: none; }
